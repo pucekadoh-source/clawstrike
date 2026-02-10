@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Claw Strike Login</title>
+  <link rel="stylesheet" href="login.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+
+<div class="login-screen">
+  <div class="login-box">
+    <h1>CLAW STRIKE</h1>
+    <p class="subtitle">AI System Access</p>
+
+    <input type="text" placeholder="Hunter ID">
+    <input type="password" placeholder="Access Key">
+
+    <button onclick="enterSystem()">Enter System</button>
+  </div>
+</div>
+
+<!-- BOOT / LOADING SCREEN -->
+<div id="bootScreen" class="boot-screen">
+  <div class="boot-box">
+    <h2 id="bootTitle">INITIALIZING CLAW STRIKE AI</h2>
+    <div class="progress-bar">
+      <div class="progress-fill"></div>
+    </div>
+    <p id="bootText">Connecting to market intelligence nodes...</p>
+  </div>
+</div>
+
+<script>
+function enterSystem() {
+  const bootScreen = document.getElementById("bootScreen");
+  const bootText = document.getElementById("bootText");
+  const bootTitle = document.getElementById("bootTitle");
+
+  bootScreen.style.display = "flex";
+
+  const messages = [
+    "Connecting to market intelligence nodes...",
+    "Authenticating AI core...",
+    "Decrypting signal protocols...",
+    "Syncing live trading data...",
+    "Finalizing system checks..."
+  ];
+
+  let i = 0;
+  const interval = setInterval(() => {
+    bootText.textContent = messages[i];
+    i++;
+    if (i >= messages.length) {
+      clearInterval(interval);
+
+      setTimeout(() => {
+        bootTitle.textContent = "ACCESS GRANTED";
+        bootTitle.style.color = "#00ff9f";
+        bootText.textContent = "Welcome back, Hunter.";
+      }, 600);
+    }
+  }, 600);
+
+  setTimeout(() => {
+    window.location.href = "dashboard.html";
+  }, 4200);
+}
+</script>
+
+</body>
+</html>

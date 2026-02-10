@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Claw Strike Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar">
+  <h2>CLAW STRIKE</h2>
+  <nav>
+    <a href="dashboard.html" class="active">Dashboard</a>
+    <a href="signals.html">Signals</a>
+    <a href="scanner.html">Market Scan</a>
+    <a href="terminal.html">AI Terminal</a>
+    <a>Settings</a>
+    <a href="index.html" class="back-link">← Back to Landing</a>
+    <a href="#" class="logout-link" onclick="logout(event)">⏻ Logout</a>
+  </nav>
+</aside>
+
+  <main class="main">
+
+    <header class="topbar">
+  <div>
+  AI STATUS: <span class="online">ONLINE</span><br>
+  <span class="system-status">● SYSTEM ONLINE • SIGNAL ENGINE ACTIVE</span><br>
+  <span id="serverNode" class="server-node">🌐 NODE: SINGAPORE</span><br>
+  <span id="connectionStatus" class="connection-status">📡 CONNECTION: STABLE</span>
+</div>
+  <div class="top-right">
+  <div>User: Hunter_01</div>
+  <div id="liveClock" class="clock"></div>
+</div>
+</header>
+
+    <section class="cards">
+      <div class="panel">
+        <h3>BTC Signal</h3>
+        <p id="btcDashPrice">--</p>
+        <span id="btcDashSignal" class="badge wait">WAIT</span>
+      </div>
+      <div class="panel">
+        <h3>ETH Signal</h3>
+        <p id="ethDashPrice">--</p>
+        <span id="ethDashSignal" class="badge wait">WAIT</span>
+      </div>
+      <div class="panel">
+        <h3>Market Volatility</h3>
+        <p id="volatility">--</p>
+        <span class="badge buy">HIGH</span>
+      </div>
+    </section>
+
+    <section class="chart-area">
+      <canvas id="dashChart"></canvas>
+    </section>
+
+  </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="dashboard.js"></script>
+
+<div id="logoutOverlay" class="logout-overlay">
+  <div class="logout-box">
+    <p>Disconnecting from Claw Strike AI...</p>
+  </div>
+</div>
+
+<div id="alertBox" class="alert-box"></div>
+
+</body>
+</html>

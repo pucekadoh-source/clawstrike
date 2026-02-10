@@ -1,0 +1,22 @@
+body {
+  margin: 0;
+  background: #000;
+  color: #00ff9f;
+  font-family: "Courier New", monospace;
+  overflow: hidden;
+}
+
+.terminal-screen {
+  padding: 30px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+#terminalOutput::after {
+  content: "_";
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}

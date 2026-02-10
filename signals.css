@@ -1,0 +1,66 @@
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: #050510;
+  color: #eaeaff;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: #0c0c22;
+  border-bottom: 1px solid #111144;
+}
+
+.topbar h1 {
+  font-family: 'Orbitron';
+  color: #08d9d6;
+}
+
+.back-btn {
+  text-decoration: none;
+  color: #ff2e63;
+  border: 1px solid #ff2e63;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background: #ff2e63;
+  color: black;
+  box-shadow: 0 0 15px #ff2e63;
+}
+
+.signals-table {
+  padding: 40px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #0c0c22;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+th, td {
+  padding: 14px;
+  text-align: center;
+}
+
+th {
+  background: #111133;
+  color: #08d9d6;
+  font-family: 'Orbitron';
+}
+
+tr:nth-child(even) {
+  background: #0a0a1a;
+}
+
+.buy { color: #00ff9f; font-weight: bold; }
+.sell { color: #ff2e63; font-weight: bold; }
+.wait { color: #aaa; }

@@ -1,0 +1,46 @@
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: #050510;
+  color: #eaeaff;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+  background: #0c0c22;
+  border-bottom: 1px solid #111144;
+}
+
+.topbar h1 {
+  font-family: 'Orbitron';
+  color: #08d9d6;
+}
+
+.back-btn {
+  color: #ff2e63;
+  text-decoration: none;
+  border: 1px solid #ff2e63;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.scanner-grid {
+  padding: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 18px;
+}
+
+.pair-box {
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  font-family: 'Orbitron';
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+.bull { background: rgba(0,255,159,0.15); color: #00ff9f; }
+.bear { background: rgba(255,46,99,0.15); color: #ff2e63; }
+.side { background: rgba(255,200,0,0.15); color: #ffcc00; }

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Claw Strike — AI Signal Hunter</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="logo">
+  <img src="logo.svg" alt="Claw Strike Logo" height="40">
+</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="dashboard.html" class="nav-btn">Dashboard</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Strike Before the Market Moves</h1>
+    <p>AI-powered crypto signal hunter detecting precision entries in real time.</p>
+    <div class="hero-buttons">
+      <a href="login.html" class="btn primary">Launch Dashboard</a>
+<a href="signals.html" class="btn secondary">View Signals</a>
+    </div>
+  </section>
+
+  <section class="radar-section">
+  <div class="radar">
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="scan"></div>
+  </div>
+</section>
+
+  <section id="about" class="section">
+    <h2>What is Claw Strike?</h2>
+    <p>
+      Claw Strike is an AI-driven signal hunter that scans the crypto market 24/7,
+      detects unusual activity, filters noise, and delivers high-potential signals
+      before major price movements happen.
+    </p>
+  </section>
+
+  <section id="features" class="section grid">
+    <div class="card">⚡ Real-Time Signal Strike</div>
+    <div class="card">🧠 AI Pattern Detection</div>
+    <div class="card">📡 Market Radar Scan</div>
+    <div class="card">🎯 Precision Entry Zones</div>
+    <div class="card">🔔 Instant Alert System</div>
+  </section>
+
+  <!-- LIVE SIGNAL PANEL -->
+<section class="section live-panel">
+  <h2>Live Signal Feed</h2>
+
+  <div class="signal-box">
+    <div class="signal-header">
+      <span class="dot"></span> AI STATUS: <span id="aiStatus">SCANNING MARKET...</span>
+    </div>
+
+    <div class="signals">
+      <div class="signal">
+        <span>BTC/USDT</span>
+        <span id="btcPrice">--</span>
+        <span id="btcSignal" class="badge">WAIT</span>
+      </div>
+      <div class="signal">
+        <span>ETH/USDT</span>
+        <span id="ethPrice">--</span>
+        <span id="ethSignal" class="badge">WAIT</span>
+      </div>
+      <div class="signal">
+        <span>SOL/USDT</span>
+        <span id="solPrice">--</span>
+        <span id="solSignal" class="badge">WAIT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHART SECTION -->
+<section class="section chart-section">
+  <h2>Market Activity</h2>
+  <canvas id="marketChart"></canvas>
+</section>
+
+<!-- TERMINAL SECTION -->
+<section class="section terminal-section">
+  <h2>AI Terminal</h2>
+  <div class="terminal-box">
+    <div id="terminalText"></div>
+  </div>
+</section>
+
+  <div class="signal-box">
+    <div class="signal-header">
+      <span class="dot"></span> AI STATUS: <span id="aiStatus">SCANNING MARKET...</span>
+    </div>
+
+    <div class="signals">
+      <div class="signal">
+        <span>BTC/USDT</span>
+        <span id="btcPrice">--</span>
+        <span id="btcSignal" class="badge">WAIT</span>
+      </div>
+      <div class="signal">
+        <span>ETH/USDT</span>
+        <span id="ethPrice">--</span>
+        <span id="ethSignal" class="badge">WAIT</span>
+      </div>
+      <div class="signal">
+        <span>SOL/USDT</span>
+        <span id="solPrice">--</span>
+        <span id="solSignal" class="badge">WAIT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <section id="roadmap" class="section">
+    <h2>Roadmap</h2>
+    <ul class="roadmap">
+      <li><span>Phase 1</span> Core Signal Engine</li>
+      <li><span>Phase 2</span> Hunter Dashboard UI</li>
+      <li><span>Phase 3</span> Telegram Alert Bot</li>
+      <li><span>Phase 4</span> AI Pattern Learning</li>
+      <li><span>Phase 5</span> Claw Strike Pro Terminal</li>
+    </ul>
+  </section>
+
+  <section id="join" class="section join">
+    <h2>Join The Hunters</h2>
+    <p>Stay ahead of the market with AI-powered signal intelligence.</p>
+    <div class="hero-buttons">
+      <a href="#" class="btn primary">Join Telegram</a>
+      <a href="#" class="btn secondary">Follow on X</a>
+    </div>
+  </section>
+
+  <div class="ticker-wrap">
+  <div class="ticker">
+    <span>BTC Signal Detected ▲ 2.4% &nbsp;&nbsp;</span>
+    <span>ETH Momentum Building ▲ 1.8% &nbsp;&nbsp;</span>
+    <span>SOL Breakout Zone Approaching &nbsp;&nbsp;</span>
+    <span>High Volatility Alert Activated &nbsp;&nbsp;</span>
+  </div>
+</div>
+
+  <footer>
+    © 2026 Claw Strike Protocol • AI Market Hunter
+  </footer>
+
+<script>
+function randomPrice(base, variance) {
+  return (base + (Math.random() - 0.5) * variance).toFixed(2);
+}
+
+function randomSignal() {
+  const signals = ["BUY", "SELL", "WAIT"];
+  return signals[Math.floor(Math.random() * signals.length)];
+}
+
+function updateSignal(idPrice, idSignal, base) {
+  const priceEl = document.getElementById(idPrice);
+  const signalEl = document.getElementById(idSignal);
+
+  const price = randomPrice(base, base * 0.02);
+  const signal = randomSignal();
+
+  priceEl.textContent = price;
+
+  signalEl.textContent = signal;
+  signalEl.className = "badge " + signal.toLowerCase();
+}
+
+setInterval(() => {
+  updateSignal("btcPrice", "btcSignal", 43000);
+  updateSignal("ethPrice", "ethSignal", 2300);
+  updateSignal("solPrice", "solSignal", 100);
+}, 2000);
+
+const statuses = [
+  "SCANNING MARKET...",
+  "ANALYZING PATTERNS...",
+  "FILTERING NOISE...",
+  "DETECTING MOMENTUM..."
+];
+
+setInterval(() => {
+  document.getElementById("aiStatus").textContent =
+    statuses[Math.floor(Math.random() * statuses.length)];
+}, 3000);
+</script>
+
+<script>
+const ctx = document.getElementById('marketChart').getContext('2d');
+
+let labels = [];
+let dataPoints = [];
+
+for (let i = 0; i < 20; i++) {
+  labels.push('');
+  dataPoints.push(40000 + Math.random() * 2000);
+}
+
+const chart = new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels: labels,
+    datasets: [{
+      label: 'BTC Trend',
+      data: dataPoints,
+      borderColor: '#08d9d6',
+      backgroundColor: 'rgba(8,217,214,0.1)',
+      tension: 0.4,
+      fill: true,
+      pointRadius: 0
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false }},
+    scales: {
+      x: { display: false },
+      y: { ticks: { color: '#888' }, grid: { color: '#111' }}
+    }
+  }
+});
+
+setInterval(() => {
+  dataPoints.shift();
+  dataPoints.push(dataPoints[dataPoints.length - 1] + (Math.random() - 0.5) * 300);
+  chart.update();
+}, 2000);
+</script>
+
+<script>
+const lines = [
+  "Initializing Claw Strike AI Core...",
+  "Connecting to global market nodes...",
+  "Scanning BTC/USDT order flow...",
+  "Analyzing volatility clusters...",
+  "Filtering false breakouts...",
+  "Momentum anomaly detected.",
+  "Calculating optimal entry zones...",
+  "Signal confidence rising: 87%",
+  "Deploying strike protocol...",
+  "Monitoring live market reactions..."
+];
+
+let lineIndex = 0;
+let charIndex = 0;
+const speed = 35;
+const terminal = document.getElementById("terminalText");
+
+function typeLine() {
+  if (lineIndex < lines.length) {
+    if (charIndex < lines[lineIndex].length) {
+      terminal.innerHTML += lines[lineIndex].charAt(charIndex);
+      charIndex++;
+      setTimeout(typeLine, speed);
+    } else {
+      terminal.innerHTML += "<br/>";
+      lineIndex++;
+      charIndex = 0;
+      setTimeout(typeLine, 600);
+    }
+  } else {
+    setTimeout(() => {
+      terminal.innerHTML = "";
+      lineIndex = 0;
+      typeLine();
+    }, 4000);
+  }
+}
+
+typeLine();
+</script>
+
+</body>
+</html>
